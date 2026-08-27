@@ -2,6 +2,8 @@ package com.abc.bsp.extractor;
 
 import com.abc.bsp.model.ExtractedTable;
 import org.apache.pdfbox.pdmodel.PDDocument;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.ResourceLoader;
 import org.springframework.stereotype.Component;
 import technology.tabula.ObjectExtractor;
 import technology.tabula.Page;
@@ -18,10 +20,16 @@ import java.util.List;
 @Component
 public class TabulaPdfExtractor {
 
+    private final ResourceLoader resourceLoader;
+
+    public TabulaPdfExtractor(ResourceLoader resourceLoader) {
+        this.resourceLoader = resourceLoader;
+    }
+
     public List<ExtractedTable> extract(String filePath) throws IOException {
         List<ExtractedTable> extractedTables = new ArrayList<>();
 
-        try (PDDocument document = PDDocument.load(new File(filePath))) {
+        try (PDDocument document = PDDocument.load(new File(getResourcePath(filePath)))) {
             ObjectExtractor extractor = new ObjectExtractor(document);
             BasicExtractionAlgorithm algorithm = new BasicExtractionAlgorithm();
 
@@ -50,5 +58,14 @@ public class TabulaPdfExtractor {
             }
         }
         return extractedTables;
+    }
+
+    private String getResourcePath(String filePath) {
+        Resource resource = resourceLoader.getResource("classpath:" + filePath);
+        try {
+            return resource.getURI().toString();
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to load resource: " + filePath, e);
+        }
     }
 }
