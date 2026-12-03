@@ -12,8 +12,8 @@ import technology.tabula.RectangularTextContainer;
 import technology.tabula.Table;
 import technology.tabula.extractors.BasicExtractionAlgorithm;
 
-import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,10 +26,11 @@ public class TabulaPdfExtractor {
         this.resourceLoader = resourceLoader;
     }
 
-    public List<ExtractedTable> extract(String filePath) throws IOException {
+    public List<ExtractedTable> extract(Resource resource) throws IOException {
         List<ExtractedTable> extractedTables = new ArrayList<>();
 
-        try (PDDocument document = PDDocument.load(new File(getResourcePath(filePath)))) {
+        try (InputStream inputStream = resource.getInputStream();
+             PDDocument document = PDDocument.load(inputStream)) {
             ObjectExtractor extractor = new ObjectExtractor(document);
             BasicExtractionAlgorithm algorithm = new BasicExtractionAlgorithm();
 
@@ -60,12 +61,8 @@ public class TabulaPdfExtractor {
         return extractedTables;
     }
 
-    private String getResourcePath(String filePath) {
-        Resource resource = resourceLoader.getResource("classpath:" + filePath);
-        try {
-            return resource.getURI().toString();
-        } catch (IOException e) {
-            throw new RuntimeException("Failed to load resource: " + filePath, e);
-        }
+    public List<ExtractedTable> extract(String filePath) throws IOException {
+        Resource resource = resourceLoader.getResource(filePath.startsWith("classpath:") ? filePath : "classpath:" + filePath);
+        return extract(resource);
     }
 }

@@ -1,0 +1,100 @@
+# Generic Vendor to Expense Category Configuration
+default-category: Other
+
+categories:
+  Groceries:
+    - FRESH GROCERY MART
+    - QUICK MART
+    - SUPERMARKET
+    - GROCERY
+    - DAIRY FARM
+
+  Meat & Seafood:
+    - CITY MEAT SHOP
+    - FRESH POULTRY
+    - SEAFOOD MARKET
+    - CHICKEN
+    - MEAT
+
+  Vegetables & Fruits:
+    - FARM FRESH PRODUCE
+    - ORGANIC VEGETABLES
+    - FRUIT MARKET
+    - FLOWER SHOP
+
+  Dining:
+    - CORNER CAFE
+    - CITY BISTRO
+    - FAMILY RESTAURANT
+    - SWEET HOUSE
+    - RESTAURANT
+    - CAFE
+    - BAKERY
+    - TIFFIN
+
+  Fuel:
+    - CITY FUEL STATION
+    - HIGHWAY PETROL PUMP
+    - FILLING STATION
+    - FUELS
+    - PETROL
+
+  Utility:
+    - CITY POWER UTILITY
+    - METRO WATER BOARD
+    - FIBER INTERNET
+    - MOBILE RECHARGE
+    - ELECTRICITY
+    - WATER BILL
+    - UTILITIES
+
+  Bills:
+    - HOUSING SOCIETY
+    - CREDIT CARD BILL
+    - RENT PAYMENT
+
+  Healthcare & Medical:
+    - CITY PHARMACY
+    - CARE HOSPITAL
+    - HEALTH DIAGNOSTICS
+    - PHARMACY
+    - HOSPITAL
+    - MEDICAL
+    - DIAGNOSTIC
+
+  Shopping:
+    - AMAZON
+    - ONLINE STORE
+    - DEPARTMENT STORE
+    - APPAREL EMPORIUM
+    - HOME FURNISHINGS
+    - SPORTS STORE
+
+  Entertainment:
+    - STREAMING MEDIA
+    - NETFLIX
+    - SPOTIFY
+    - CITY CINEMAS
+
+  Education:
+    - CITY PUBLIC SCHOOL
+    - ONLINE ACADEMY
+    - SCHOOL
+    - COLLEGE
+
+  Services & Personal Care:
+    - AUTO SERVICE CENTER
+    - CITY HAIR SALON
+    - LAUNDRY SERVICE
+
+  Wallet & Transfer:
+    - UPI Lite Wallet
+    - UPILite
+    - UPI Lite
+    - MONEY TRANSFER
+
+  Bank Charges:
+    - IMPS OUTWARD CHARGE
+    - BANK CHARGES
+    - SERVICE CHARGE
+    - SMS_Alert_Charge
